@@ -1,27 +1,24 @@
 # FitStreak Pulse
 
-A lightweight, student-friendly activity tracker. It focuses on activity journaling and personal consistency—not body measurements, calorie targets or competition.
-
-## Run locally
-1. Download the repository or ZIP.
-2. Open `index.html` in a modern browser.
-3. Your activity data is stored locally in that browser.
-
-For PWA/offline caching, serve the folder over HTTP/HTTPS (for example: `python -m http.server 8000` then open `http://localhost:8000`). Service workers do not install from `file://`.
+A responsive, student-friendly activity journal designed around personal consistency rather than body measurements, calorie targets or competition.
 
 ## Features
-- Responsive dashboard for phone, tablet and desktop
-- Activity logging, edit and delete
-- History search, category filter and sorting
-- Weekly chart, active days and activity streak
-- Editable weekly goal and milestone badges
-- Quick timer with 5/15/25-minute presets
-- CSV export, light/dark theme
-- Local-first browser storage; no login, backend, API key or external libraries
-- PWA manifest and service worker for hosted offline shell
+- Responsive dashboard and mobile bottom navigation
+- Activity logging with edit and delete
+- Search, category filter and sortable history
+- Weekly activity chart, weekly minutes, active days and streak
+- Adjustable weekly activity goal and milestones
+- Accurate pause/resume/reset timer with 5, 15 and 25 minute presets
+- CSV export and local browser storage
+- Light and dark themes, keyboard focus states and reduced-motion support
+- PWA manifest and versioned service-worker cache with offline fallback
+- Automated repository smoke tests before deployment
 
-## Deploy with GitHub Pages
-This repository is configured for GitHub Pages via the `.github/workflows/pages.yml` workflow. On the first deployment, open **Settings → Pages** and ensure the source is **GitHub Actions** if GitHub has not enabled it automatically. The workflow publishes the repository root.
+## Run locally
+Open `index.html` in a browser. For PWA installation and offline caching, serve this folder over HTTP/HTTPS. For example, with Python installed run `python -m http.server 8000`, then open `http://localhost:8000`.
+
+## Deploy
+The GitHub Actions workflow validates the site before deployment. One-time repository setup is required: open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The workflow then deploys automatically on every push to `main`. See [deployment workflow](.github/workflows/pages.yml).
 
 ## Privacy and limitations
-Data stays in localStorage on the current browser/device; it does not sync between devices. Export CSV before clearing browser data. Timer completion does not automatically create a log entry. This is an activity journal, not medical advice or a training prescription.
+Activity data is stored in localStorage in the current browser profile. It is not uploaded to a server and does not sync across devices. Export your CSV before clearing browser data. This is a personal activity journal, not medical advice or a prescribed training plan.
